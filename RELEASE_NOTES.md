@@ -4,6 +4,8 @@
 
 Lumen is the new name for this RGB lighting controller. The dashboard, ten effects, FX dial controls and USB protocol work as before. The app, Windows file properties and downloads now use the shorter name.
 
+**[Download Lumen v1.3.1 for Windows x64 (ZIP)](https://github.com/MvrkyDev/Lumen/releases/download/v1.3.1/Lumen-v1.3.1-windows-x64.zip)**
+
 ![Purple and pink lighting moving across a ROCCAT Vulcan 100 AIMO](https://raw.githubusercontent.com/MvrkyDev/Lumen/e4ca37bff2f380a7be76b68df73a2d1087a93e8f/vulcan-100-aimo.gif)
 
 ![Lumen dashboard showing Prism and the Colours dial mode](https://raw.githubusercontent.com/MvrkyDev/Lumen/e4ca37bff2f380a7be76b68df73a2d1087a93e8f/dashboard.png)
