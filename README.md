@@ -4,7 +4,7 @@
 
 Control your keyboard lighting with the dial or the on-screen keyboard. Lumen uses Windows HID directly. You can run it from a folder without an installer, Swarm, OpenRGB, Python or an extra driver.
 
-**[Download Lumen v1.3.1 for Windows x64 (ZIP)](https://github.com/MvrkyDev/Lumen/releases/download/v1.3.1/Lumen-v1.3.1-windows-x64.zip)**
+**[Download Lumen v1.3.1 for Windows x64 (EXE)](https://github.com/MvrkyDev/Lumen/releases/download/v1.3.1/Lumen.exe)**
 
 ![Purple and pink lighting moving across a ROCCAT Vulcan 100 AIMO](https://raw.githubusercontent.com/MvrkyDev/Lumen/e4ca37bff2f380a7be76b68df73a2d1087a93e8f/vulcan-100-aimo.gif)
 
@@ -12,7 +12,7 @@ Control your keyboard lighting with the dial or the on-screen keyboard. Lumen us
 
 ## Download
 
-Choose `Lumen-v1.3.1-windows-x64.zip` from [GitHub Releases](https://github.com/mvrkydev/Lumen/releases). The complete source is available in `Lumen-v1.3.1-source.zip`.
+For the executable with documentation, choose `Lumen-v1.3.1-windows-x64.zip` from [GitHub Releases](https://github.com/mvrkydev/Lumen/releases). The complete source is available in `Lumen-v1.3.1-source.zip`.
 
 The Windows executable carries a **self-signed Authenticode signature** from **mvrkydev**. The certificate has no public certificate authority backing or trusted timestamp. Windows may report an untrusted root or show a security warning. Do not install the certificate as a trusted root.
 
@@ -21,7 +21,7 @@ Compare the SHA-256 hash of your download with `SHA256SUMS.txt` from a source yo
 ## First run
 
 1. Plug in one Vulcan 100 AIMO and close other RGB controllers.
-2. Extract the Windows ZIP and run `Lumen.exe` as a normal user.
+2. Run the downloaded `Lumen.exe` as a normal user. If you chose the ZIP, extract it first.
 3. Lumen tries to connect once at launch. If the keyboard is offline, click the status at the top right for details. You can still preview the effects. Click **Connect** when ready.
 4. Pick an effect, then click a colour swatch. Each effect remembers its colour. **Original** resets the selected effect's hue. **Pause** freezes motion while Lumen keeps control of the lights.
 

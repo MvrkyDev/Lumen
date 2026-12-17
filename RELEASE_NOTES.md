@@ -4,7 +4,7 @@
 
 Lumen is the new name for this RGB lighting controller. The dashboard, ten effects, FX dial controls and USB protocol work as before. The app, Windows file properties and downloads now use the shorter name.
 
-**[Download Lumen v1.3.1 for Windows x64 (ZIP)](https://github.com/MvrkyDev/Lumen/releases/download/v1.3.1/Lumen-v1.3.1-windows-x64.zip)**
+**[Download Lumen v1.3.1 for Windows x64 (EXE)](https://github.com/MvrkyDev/Lumen/releases/download/v1.3.1/Lumen.exe)**
 
 ![Purple and pink lighting moving across a ROCCAT Vulcan 100 AIMO](https://raw.githubusercontent.com/MvrkyDev/Lumen/e4ca37bff2f380a7be76b68df73a2d1087a93e8f/vulcan-100-aimo.gif)
 
@@ -13,7 +13,7 @@ Lumen is the new name for this RGB lighting controller. The dashboard, ten effec
 ## Download and upgrade
 
 1. Choose **Exit Lumen** in the tray to quit the previous version. Close other RGB controllers.
-2. Extract `Lumen-v1.3.1-windows-x64.zip` and run `Lumen.exe`. The standalone download contains the same signed executable.
+2. Download and run `Lumen.exe`. The optional Windows ZIP includes the same executable and documentation.
 3. If the new settings folder is absent, Lumen reads the previous preferences. New changes are saved under `%APPDATA%\Lumen`. Your previous settings file stays in place.
 
 Set the dial to FX. Hold numpad minus for half a second to switch between effects (red) and colours (green). Optional reservation can suppress numpad minus on other keyboards. Closing the window keeps Lumen in the tray. **Exit Lumen** requests onboard lighting.
