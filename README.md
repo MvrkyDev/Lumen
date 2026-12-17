@@ -4,6 +4,10 @@
 
 Control your keyboard lighting with the dial or the on-screen keyboard. Lumen uses Windows HID directly. You can run it from a folder without an installer, Swarm, OpenRGB, Python or an extra driver.
 
+![Purple and pink lighting moving across a ROCCAT Vulcan 100 AIMO](https://raw.githubusercontent.com/MvrkyDev/Flywheel-Lumen/e4ca37bff2f380a7be76b68df73a2d1087a93e8f/vulcan-100-aimo.gif)
+
+![Flywheel Lumen dashboard with Prism selected and the dial set to Colours](https://raw.githubusercontent.com/MvrkyDev/Flywheel-Lumen/e4ca37bff2f380a7be76b68df73a2d1087a93e8f/dashboard.png)
+
 ## Download
 
 Choose `Flywheel-Lumen-v1.3.0-windows-x64.zip` from [GitHub Releases](https://github.com/mvrkydev/Flywheel-Lumen/releases). The complete source is available in `Flywheel-Lumen-v1.3.0-source.zip`.
