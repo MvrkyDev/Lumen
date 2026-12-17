@@ -20,6 +20,6 @@ if ($LASTEXITCODE) { throw 'Tests failed' }
 New-Item -ItemType Directory -Force dist | Out-Null
 windres -i version.rc -O coff -o version_windows_amd64.syso
 if ($LASTEXITCODE) { throw 'Version resource compilation failed' }
-go build -trimpath -buildvcs=false -ldflags='-H=windowsgui -s -w -buildid=' -o dist/Flywheel-Lumen.exe .
+go build -trimpath -buildvcs=false -ldflags='-H=windowsgui -s -w -buildid=' -o dist/Lumen.exe .
 if ($LASTEXITCODE) { throw 'Build failed' }
-Get-FileHash dist/Flywheel-Lumen.exe -Algorithm SHA256 | Format-List Hash
+Get-FileHash dist/Lumen.exe -Algorithm SHA256 | Format-List Hash

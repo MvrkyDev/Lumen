@@ -1,6 +1,6 @@
 1 VERSIONINFO
-FILEVERSION 1,3,0,0
-PRODUCTVERSION 1,3,0,0
+FILEVERSION 1,3,1,0
+PRODUCTVERSION 1,3,1,0
 FILEFLAGSMASK 0x3fL
 FILEFLAGS 0
 FILEOS 0x40004L
@@ -11,13 +11,13 @@ BEGIN
     BLOCK "040904B0"
     BEGIN
       VALUE "CompanyName", "mvrkydev"
-      VALUE "FileDescription", "Flywheel Lumen"
-      VALUE "FileVersion", "1.3.0"
-      VALUE "InternalName", "Flywheel-Lumen"
+      VALUE "FileDescription", "Lumen"
+      VALUE "FileVersion", "1.3.1"
+      VALUE "InternalName", "Lumen"
       VALUE "LegalCopyright", "Copyright (c) 2026 mvrkydev and respective contributors"
-      VALUE "OriginalFilename", "Flywheel-Lumen.exe"
-      VALUE "ProductName", "Flywheel Lumen"
-      VALUE "ProductVersion", "1.3.0"
+      VALUE "OriginalFilename", "Lumen.exe"
+      VALUE "ProductName", "Lumen"
+      VALUE "ProductVersion", "1.3.1"
     END
   END
   BLOCK "VarFileInfo"

@@ -1,28 +1,27 @@
-# Flywheel Lumen v1.3.0
+# Lumen v1.3.1
 
-**mvrkydev · Windows x64 · GPL-3.0-or-later**
+**mvrkydev · Windows x64 · ROCCAT Vulcan 100 AIMO**
 
-Flywheel Lumen controls the ROCCAT Vulcan 100 AIMO over USB. Pick one of ten effects, choose a colour and leave the lights running in the system tray. No Swarm, OpenRGB, extra driver, account or installer is required.
+Lumen is the new name for this RGB lighting controller. The dashboard, ten effects, FX dial controls and USB protocol work as before. The app, Windows file properties and downloads now use the shorter name.
 
-## Downloads
+![Purple and pink lighting moving across a ROCCAT Vulcan 100 AIMO](https://raw.githubusercontent.com/MvrkyDev/Lumen/e4ca37bff2f380a7be76b68df73a2d1087a93e8f/vulcan-100-aimo.gif)
 
-- **Flywheel-Lumen-v1.3.0-windows-x64.zip** includes the portable executable, instructions and licence notices. Extract it and run `Flywheel-Lumen.exe`.
-- **Flywheel-Lumen.exe** is the same signed executable for standalone use.
-- **Flywheel-Lumen-v1.3.0-source.zip** contains the complete corresponding source, Windows version resource, build script and tests.
-- **SHA256SUMS.txt** lists the final file hashes.
+![Lumen dashboard showing Prism and the Colours dial mode](https://raw.githubusercontent.com/MvrkyDev/Lumen/e4ca37bff2f380a7be76b68df73a2d1087a93e8f/dashboard.png)
 
-## Using the keyboard
+## Download and upgrade
 
-Close other RGB controllers before starting Lumen. It tries to connect once at launch. Set the dial to FX and hold numpad minus for half a second to switch between effects (red) and colours (green). Reservation defaults to off for new users. Enabling it can suppress numpad minus on other keyboards too.
+1. Choose **Exit Lumen** in the tray to quit the previous version. Close other RGB controllers.
+2. Extract `Lumen-v1.3.1-windows-x64.zip` and run `Lumen.exe`. The standalone download contains the same signed executable.
+3. If the new settings folder is absent, Lumen reads the previous preferences. New changes are saved under `%APPDATA%\Lumen`. Your previous settings file stays in place.
 
-Closing the window keeps Lumen running. Choose **Exit Lumen** to request onboard lighting. After sleep or unplugging, click **Connect** if offline. A forced stop may leave a static frame until you replug the keyboard.
+Set the dial to FX. Hold numpad minus for half a second to switch between effects (red) and colours (green). Optional reservation can suppress numpad minus on other keyboards. Closing the window keeps Lumen in the tray. **Exit Lumen** requests onboard lighting.
 
-## Compatibility and verification
+## Verification
 
-mvrkydev physically tested the release candidate on a **ROCCAT Vulcan 100 AIMO**. The stable build retains its lighting, input and USB code. Changes from the tested build cover branding, version metadata and signing. The layout assumes UK ISO. Other models and layouts are unverified.
+mvrkydev tested the v1.3.0 release candidate on a physical ROCCAT Vulcan 100 AIMO. The v1.3.1 update was tested in software. Other models and layouts remain unverified.
 
 The Windows executable carries a **self-signed Authenticode signature** from **mvrkydev**. The certificate has no public certificate authority backing or trusted timestamp. Windows may report an untrusted root or show a security warning. Do not install the certificate as a trusted root.
 
 Compare the SHA-256 hash of your download with `SHA256SUMS.txt` from a source you trust. The signing certificate’s SHA-256 fingerprint is `353DEEF1CB72949AD67140547FFEECDF05E0FFB63DAF9AFEF495AA5CC7D85C1D`.
 
-Flywheel Lumen is independently developed by mvrkydev and is not affiliated with or endorsed by ROCCAT or Turtle Beach. The source and Windows archives include the GPL v3 text and third-party notices.
+The complete corresponding source is `Lumen-v1.3.1-source.zip`. Both ZIPs include the GPL-3.0-or-later licence materials and third-party notices. Lumen is independently developed by mvrkydev and is not affiliated with or endorsed by ROCCAT or Turtle Beach.

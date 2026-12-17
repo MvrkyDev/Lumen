@@ -1,4 +1,4 @@
-# Building Flywheel Lumen v1.3.0
+# Building Lumen v1.3.1
 
 Use a clean Windows x64 checkout. The application uses the Go standard library with cgo disabled. The build uses windres to compile the Windows file properties from version.rc. Neither tool is needed to run Lumen.
 
@@ -17,18 +17,18 @@ From the source root, run the following commands.
 go version
 Get-Command windres
 .\build.ps1
-Get-FileHash .\dist\Flywheel-Lumen.exe -Algorithm SHA256
+Get-FileHash .\dist\Lumen.exe -Algorithm SHA256
 ```
 
-The script checks formatting, runs vet and tests, creates version_windows_amd64.syso and builds the GUI with local paths, VCS metadata and the linker build ID omitted. The expected **unsigned** SHA-256 using these tools is `980bc2ffb72c6c27d8c3944f34f3d68c71101864988a54c4628bf33a44d13b24`. Other resource compilers may produce different bytes.
+The script checks formatting, runs vet and tests, creates version_windows_amd64.syso and builds the GUI with local paths, VCS metadata and the linker build ID omitted. The expected **unsigned** SHA-256 using these tools is `ce6c862e8d9d5d31717e037629a1e80bbcd7129f098caf3e22d47bc3ee9803f7`. Other resource compilers may produce different bytes.
 
 ## Verify the signed download
 
 The publisher signs the executable separately. The public build script and CI have no signing credentials. The release ZIP contains the same signed bytes as the standalone executable. Use its executable entry in SHA256SUMS.txt to verify either copy.
 
 ```powershell
-Get-FileHash .\Flywheel-Lumen.exe -Algorithm SHA256
-$s = Get-AuthenticodeSignature .\Flywheel-Lumen.exe
+Get-FileHash .\Lumen.exe -Algorithm SHA256
+$s = Get-AuthenticodeSignature .\Lumen.exe
 $s | Format-List Status,StatusMessage
 $s.SignerCertificate | Format-List Subject,Issuer,Thumbprint
 ```

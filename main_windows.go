@@ -123,7 +123,7 @@ func configPath() string {
 	if e != nil {
 		return ""
 	}
-	return filepath.Join(d, "Flywheel Lumen", "collection-settings.json")
+	return filepath.Join(d, "Lumen", "collection-settings.json")
 }
 
 func save() {
@@ -146,7 +146,18 @@ func save() {
 }
 
 func load() {
-	f, e := os.Open(configPath())
+	path := configPath()
+	if path == "" {
+		return
+	}
+	f, e := os.Open(path)
+	// Read the previous settings only if Lumen has no folder yet.
+	if os.IsNotExist(e) {
+		dir := filepath.Dir(path)
+		if _, err := os.Stat(dir); os.IsNotExist(err) {
+			f, e = os.Open(filepath.Join(filepath.Dir(dir), "Flywheel Lumen", filepath.Base(path)))
+		}
+	}
 	if e != nil {
 		return
 	}
@@ -765,6 +776,7 @@ func wnd(h uintptr, m uint32, w, l uintptr) uintptr {
 
 func main() {
 	runtime.LockOSThread()
+	// Keep the same lock so v1.3.0 cannot open the keyboard at the same time.
 	mutex, _, err := kernel.NewProc("CreateMutexW").Call(0, 0, uintptr(unsafe.Pointer(utf("Local\\FlywheelLumen-Vulcan100"))))
 	if mutex == 0 {
 		warn("Could not create single-instance lock.")
@@ -778,14 +790,14 @@ func main() {
 	load()
 	go worker()
 	inst, _, _ := kernel.NewProc("GetModuleHandleW").Call(0)
-	name := utf("FlywheelLumenWindow")
+	name := utf("LumenWindow")
 	cl := wc{Size: uint32(unsafe.Sizeof(wc{})), Proc: syscall.NewCallback(wnd), Instance: inst, Cursor: u("LoadCursorW", 0, 32512), Name: name}
 	if u("RegisterClassExW", uintptr(unsafe.Pointer(&cl))) == 0 {
 		return
 	}
 	var r = rect{0, 0, 1000, 570}
 	u("AdjustWindowRect", uintptr(unsafe.Pointer(&r)), 0x00ca0000, 0)
-	hwnd = u("CreateWindowExW", 0, uintptr(unsafe.Pointer(name)), uintptr(unsafe.Pointer(utf("Flywheel Lumen | v1.3.0"))), 0x00ca0000, 0x80000000, 0x80000000, uintptr(r.R-r.L), uintptr(r.B-r.T), 0, 0, inst, 0)
+	hwnd = u("CreateWindowExW", 0, uintptr(unsafe.Pointer(name)), uintptr(unsafe.Pointer(utf("Lumen | v1.3.1"))), 0x00ca0000, 0x80000000, 0x80000000, uintptr(r.R-r.L), uintptr(r.B-r.T), 0, 0, inst, 0)
 	if hwnd == 0 {
 		return
 	}

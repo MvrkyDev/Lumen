@@ -72,7 +72,7 @@ func addTray() bool {
 		return false
 	}
 	n.Icon = trayIcon
-	tip, _ := syscall.UTF16FromString("Flywheel Lumen")
+	tip, _ := syscall.UTF16FromString("Lumen")
 	copy(n.Tip[:], tip)
 	for _, sz := range []uint32{976, 968, 952} {
 		n.Size = sz
@@ -174,7 +174,7 @@ func trayMenu() {
 }
 
 func warn(s string) {
-	u("MessageBoxW", hwnd, uintptr(unsafe.Pointer(utf(s))), uintptr(unsafe.Pointer(utf("Flywheel Lumen"))), 0x10030)
+	u("MessageBoxW", hwnd, uintptr(unsafe.Pointer(utf(s))), uintptr(unsafe.Pointer(utf("Lumen"))), 0x10030)
 }
 
 func toggleConnection() {

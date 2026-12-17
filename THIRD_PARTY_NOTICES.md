@@ -18,4 +18,4 @@ The device ID and parts of the HID protocol overlap. The review did not establis
 
 The executable contains the Go runtime and standard library. The [Go licence](LICENSES/Go.txt) is included. Keep it with binary distributions.
 
-The licence texts in LICENSES apply to the indicated third-party material. Flywheel Lumen as a whole is licensed under [GPL-3.0-or-later](LICENSE).
+The licence texts in LICENSES apply to the indicated third-party material. Lumen as a whole is licensed under [GPL-3.0-or-later](LICENSE).

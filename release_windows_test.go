@@ -98,3 +98,46 @@ func TestDialStop(t *testing.T) {
 		t.Fatal("reader retained")
 	}
 }
+
+func TestPreviousSettings(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("APPDATA", dir)
+	old := filepath.Join(dir, "Flywheel Lumen", "collection-settings.json")
+	if err := os.Mkdir(filepath.Dir(old), 0700); err != nil {
+		t.Fatal(err)
+	}
+	b := []byte(`{"Effect":4,"ReserveMinus":true}`)
+	if err := os.WriteFile(old, b, 0600); err != nil {
+		t.Fatal(err)
+	}
+	prev := librarySettings{effect, profiles, dialEffects, reserveMinus}
+	before, motion, dirty := cfg, hue, dirtyAt
+	defer func() {
+		effect, profiles, dialEffects, reserveMinus = prev.Effect, prev.Profiles, prev.DialEffects, prev.ReserveMinus
+		cfg, hue, dirtyAt = before, motion, dirty
+	}()
+	load()
+	if effect != 4 || !reserveMinus {
+		t.Fatal("previous settings missing")
+	}
+	reserveMinus = false
+	save()
+	if configPath() != filepath.Join(dir, "Lumen", "collection-settings.json") {
+		t.Fatal("wrong settings folder")
+	}
+	reserveMinus = true
+	load()
+	if reserveMinus {
+		t.Fatal("new preference ignored")
+	}
+	if data, err := os.ReadFile(old); err != nil || string(data) != string(b) {
+		t.Fatal("old preferences changed")
+	}
+	if err := os.Remove(configPath()); err != nil {
+		t.Fatal(err)
+	}
+	load()
+	if reserveMinus {
+		t.Fatal("reset restored old settings")
+	}
+}
